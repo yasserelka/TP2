@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>tp 2 - formulaire inscription</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>inscription</h1>
+
+<form action="traitement.php" method="post" enctype="multipart/form-data">
+
+    <fieldset>
+        <legend>infos perso</legend>
+        
+        <label>nom :</label><br>
+        <input type="text" name="nom" required><br><br>
+        
+        <label>prénom :</label><br>
+        <input type="text" name="prenom" required><br><br>
+        
+        <label>email :</label><br>
+        <input type="email" name="email" required autocomplete="email"><br><br>
+        
+        <label>téléphone (français) :</label><br>
+        <input type="tel" name="telephone" pattern="0[1-9][0-9]{8}" title="ex: 0612345678" required autocomplete="tel"><br><br>
+        
+        <label>date naissance (≥18 ans) :</label><br>
+        <input type="date" name="date_naissance" required><br><br>
+    </fieldset>
+
+    <fieldset>
+        <legend>mot de passe</legend>
+        
+        <label>mot de passe :</label><br>
+        <input type="password" name="mdp" 
+               pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}" 
+               title="min 8 chars, 1 majuscule, 1 chiffre" 
+               required autocomplete="new-password"><br><br>
+        
+        <label>confirmation :</label><br>
+        <input type="password" name="mdp_confirm" required autocomplete="new-password"><br><br>
+    </fieldset>
+
+    <fieldset>
+        <legend>genre</legend>
+        
+        <input type="radio" name="genre" value="homme" id="h" required>
+        <label for="h">homme</label><br>
+        
+        <input type="radio" name="genre" value="femme" id="f">
+        <label for="f">femme</label><br>
+        
+        <input type="radio" name="genre" value="autre" id="a">
+        <label for="a">autre</label><br><br>
+    </fieldset>
+
+    <fieldset>
+        <legend>centres d'intérêt</legend>
+        
+        <input type="checkbox" name="interets[]" value="sport" id="sport">
+        <label for="sport">sport</label><br>
+        
+        <input type="checkbox" name="interets[]" value="musique" id="musique">
+        <label for="musique">musique</label><br>
+        
+        <input type="checkbox" name="interets[]" value="lecture" id="lecture">
+        <label for="lecture">lecture</label><br>
+        
+        <input type="checkbox" name="interets[]" value="voyage" id="voyage">
+        <label for="voyage">voyage</label><br><br>
+    </fieldset>
+
+    <fieldset>
+        <legend>autres</legend>
+        
+        <label>pays :</label><br>
+        <input list="pays" name="pays" required autocomplete="country">
+        <datalist id="pays">
+            <option value="maroc">
+            <option value="france">
+            <option value="algérie">
+            <option value="tunisie">
+            <option value="belgique">
+            <option value="canada">
+            <option value="sénégal">
+        </datalist><br><br>
+        
+        <label>bio (max 300) :</label><br>
+        <textarea name="bio" maxlength="300" rows="5" cols="40" required></textarea><br><br>
+        
+        <label>photo profil :</label><br>
+        <input type="file" name="photo" accept="image/*" required><br><br>
+    </fieldset>
+
+    <fieldset>
+        <input type="checkbox" name="cgu" id="cgu" required>
+        <label for="cgu">j'accepte les <a href="#">cgu</a></label><br><br>
+    </fieldset>
+
+    <input type="submit" value="s'inscrire">
+
+</form>
+
+</body>
+</html>
